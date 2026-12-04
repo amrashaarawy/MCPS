@@ -1,0 +1,15 @@
+out/
+results/
+*.o
+*.obj
+*.exe
+*.dll
+*_m.cc
+*_m.h
+Makefile
+*.vec
+*.sca
+*.vci
+*.elog
+.venv/
+__pycache__/
