@@ -13,3 +13,4 @@ Makefile
 *.elog
 .venv/
 __pycache__/
+.settings/
