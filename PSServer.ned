@@ -1,14 +1,28 @@
-//
-// This program is free software: you can redistribute it and/or modify
-// it under the terms of the GNU Lesser General Public License as published by
-// the Free Software Foundation, either version 3 of the License, or
-// (at your option) any later version.
-// 
-// This program is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU Lesser General Public License for more details.
-// 
-// You should have received a copy of the GNU Lesser General Public License
-// along with this program.  If not, see http://www.gnu.org/licenses/.
-//
+simple PSServer
+{
+    parameters:
+        double peakRate0;    // Mbit/s
+        double peakRate1;
+        double peakRate2;
+        //@display("i=block/server");
+
+        @signal[n0](type="long");
+        @signal[n1](type="long");
+        @signal[n2](type="long");
+        @signal[busy](type="bool");
+        @signal[share0](type="double");
+        @signal[share1](type="double");
+        @signal[share2](type="double");
+
+        @statistic[n0](title="active flows, class 0"; record=vector?,timeavg; interpolationmode=sample-hold);
+        @statistic[n1](title="active flows, class 1"; record=vector?,timeavg; interpolationmode=sample-hold);
+        @statistic[n2](title="active flows, class 2"; record=vector?,timeavg; interpolationmode=sample-hold);
+        @statistic[busy](title="server busy state"; record=vector?,timeavg; interpolationmode=sample-hold);
+        @statistic[share0](title="resource share, class 0"; record=vector?,timeavg; interpolationmode=sample-hold);
+        @statistic[share1](title="resource share, class 1"; record=vector?,timeavg; interpolationmode=sample-hold);
+        @statistic[share2](title="resource share, class 2"; record=vector?,timeavg; interpolationmode=sample-hold);
+
+    gates:
+        input in[];
+        output out;
+}
