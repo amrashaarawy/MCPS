@@ -31,6 +31,23 @@ void PSServer::initialize()
     emitStats();      // initial values
 }
 
+void PSServer::handleMessage(cMessage *msg)
+{
+    drain();
+
+    if (msg == nextCompletion) {
+        completeOne();
+    }
+    else {
+        FlowMsg *flow = check_and_cast<FlowMsg *>(msg);
+        flows.push_back(flow);
+        nPerClass[flow->getClassId()]++;
+    }
+
+    replan();
+    emitStats();
+}
+
 double PSServer::rate(int k, int n)
 {
     return peakRate[k] / n;
@@ -78,6 +95,22 @@ void PSServer::replan()
         tmin = 0;
     scheduleAt(simTime() + tmin, nextCompletion);
 }
+
+void PSServer::emitStats()
+{
+    int n = flows.size();
+
+    for (int k = 0; k < (int)nPerClass.size(); k++) {
+        emit(nSignal[k], nPerClass[k]);
+        if (n > 0)
+            emit(shareSignal[k], (double)nPerClass[k] / n);
+        else
+            emit(shareSignal[k], 0.0);
+    }
+    emit(busySignal, n > 0);
+}
+
+
 
 
 
